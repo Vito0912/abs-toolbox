@@ -1,0 +1,28 @@
+{
+  "name": "@abs-toolbox/automation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./rules": "./src/rules/index.ts",
+    "./events": "./src/events/index.ts",
+    "./smart-lists": "./src/smart-lists/index.ts",
+    "./observability": "./src/observability/index.ts",
+    "./jobs": "./src/jobs/index.ts",
+    "./converter": "./src/converter/index.ts",
+    "./notifications": "./src/notifications/index.ts",
+    "./library-watch": "./src/library-watch/index.ts"
+  },
+  "scripts": {
+    "build": "tsup src/rules/index.ts src/events/index.ts src/smart-lists/index.ts src/observability/index.ts src/jobs/index.ts src/converter/index.ts src/notifications/index.ts src/library-watch/index.ts --format esm --dts --clean",
+    "test": "vitest run",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@abs-toolbox/contracts": "workspace:*",
+    "@prometheus-io/client": "^0.16.1",
+    "liquidjs": "^10.30.1",
+    "zod": "^4.6.7"
+  }
+}

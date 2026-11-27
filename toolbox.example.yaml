@@ -1,0 +1,54 @@
+version: 1
+settings:
+  PUBLIC_URL: http://localhost:3000
+servers:
+  - id: main
+    name: Audiobookshelf
+    url: http://audiobookshelf:80
+    adminApiToken:
+      env: ABS_ADMIN_TOKEN
+    capture:
+      mode: disabled
+      selectedUserIds: []
+conversion:
+  inputProfiles:
+    - id: mp3
+      name: MP3 audio
+      condition:
+        codecs:
+          - mp3
+        minBitrateKbps: null
+        maxBitrateKbps: null
+        channels: null
+  profiles:
+    - id: aac-64
+      name: AAC 64 kbps
+      codec: aac
+      bitrateKbps: 64
+      channels: 1
+      embedMetadata: true
+  policies:
+    - id: audiobooks
+      name: Audiobooks
+      serverId: main
+      libraryId: null
+      enabled: true
+      maxParallel: 2
+      startDelaySeconds: 60
+      dryRun: true
+  rules:
+    - id: mp3-to-aac
+      policyId: audiobooks
+      position: 0
+      enabled: true
+      inputProfileId: mp3
+      profileId: aac-64
+      condition:
+        codecs:
+          - mp3
+        minBitrateKbps: null
+        maxBitrateKbps: null
+        channels: null
+  scan:
+    scanMode: manual
+    scanIntervalMinutes: 60

@@ -1,0 +1,10 @@
+.git
+node_modules
+**/node_modules
+**/dist
+coverage
+.env
+*.sqlite*
+
+packages/abs/src/rest/generated
+internal

@@ -1,0 +1,20 @@
+services:
+  toolbox:
+    build: .
+    ports:
+      - '127.0.0.1:3000:3000'
+    volumes:
+      - toolbox-data:/data
+    environment:
+      DATA_DIR: /data
+      AUTH_MODE: ${AUTH_MODE:-disabled}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:-}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+      OIDC_ALLOWED_SUBJECTS: ${OIDC_ALLOWED_SUBJECTS:-}
+      LOG_LEVEL: info
+      APP_MASTER_KEY: ${APP_MASTER_KEY:?Set APP_MASTER_KEY to a base64-encoded 32-byte key}
+
+volumes:
+  toolbox-data:

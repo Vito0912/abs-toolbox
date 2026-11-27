@@ -1,0 +1,29 @@
+{
+  "name": "abs-toolbox",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.16.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm generate:abs && pnpm -r --parallel dev",
+    "build": "pnpm generate:abs && pnpm -r build",
+    "test": "pnpm generate:abs && pnpm -r test",
+    "lint": "pnpm generate:abs && prettier --check . && eslint . && pnpm -r lint",
+    "typecheck": "pnpm generate:abs && pnpm -r typecheck",
+    "generate:abs": "pnpm --filter @abs-toolbox/abs generate",
+    "db:types": "pnpm --filter @abs-toolbox/database db:types"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.9.10",
+    "tsup": "^9.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^5.0.5"
+  }
+}
